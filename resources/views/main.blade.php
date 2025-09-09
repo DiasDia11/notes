@@ -9,6 +9,8 @@
 <body>
 
     <h1>Welcome view Blade!</h1>
+    <hr>
+    <h3>The value is: <?= $value ?> </h3>
 
 </body>
 </html>
