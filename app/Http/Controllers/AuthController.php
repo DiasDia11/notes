@@ -14,4 +14,8 @@ class AuthController extends Controller
         return ;
     }
 
+    public function loginSubmit(Request $request){
+        echo 'login Submit';
+    }
+
 }
