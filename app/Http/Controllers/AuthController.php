@@ -13,7 +13,9 @@ class AuthController extends Controller
     }
 
     public function logout(){
-        return ;
+        // logout from the application
+        session()->forget('user');
+        return redirect()->to('/login');
     }
 
     public function loginSubmit(Request $request){
@@ -38,15 +40,40 @@ class AuthController extends Controller
         $username = $request->input('text_username');
         $password = $request->input('text_password');
 
-        // get all the users from the database
-        // $users = User::all()->toArray();
+        // check if user exists
 
-        // as an object instance of the models class
+        $user = User::where('username', $username)
+                      ->where('deleted_at', NULL)
+                      ->first();
+        if(!$user){
+            return redirect()
+                   ->back()
+                   ->withInput()
+                   ->with('loginError', 'Username ou senha incorreta');
+        }
 
-        $userModel = new User();
-        $users = $userModel->all()->toArray();
-        echo '<pre>';
-        print_r($users);
+        // check if password is correct
+
+        if(!password_verify($password, $user->password)){
+            return redirect()
+                   ->back()
+                   ->withInput()
+                   ->with('loginError', 'Username ou senha incorreta');
+        }
+
+        // update last login
+        $user->last_login = date('Y-m-d H:i:s');
+        $user->save();
+
+        // login user
+        session([
+            'user' => [
+                'id' => $user->id,
+                'username' => $user->username
+            ]
+        ]);
+
+        echo 'LOGIN COM SUCESSO!';
 
     }
 
