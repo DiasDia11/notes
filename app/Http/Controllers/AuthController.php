@@ -19,8 +19,16 @@ class AuthController extends Controller
         // form validation
         $request->validate(
             [
-                'text_username' => 'required',
-                'text_password' => 'required'
+                'text_username' => 'required|email',
+                'text_password' => 'required|min:7|max:16'
+            ],
+            // error messages
+            [
+                'text_username.required' => 'O username é obrigatório',
+                'text_username.email' => 'Username deve ser um email válido',
+                'text_password.required' => 'A senha é obrigatória',
+                'text_password.min' => 'A senha deve ter pelo menos :min caracteres',
+                'text_password.max' => 'A senha deve ter no máximo :max caracteres',
             ]
         );
 
