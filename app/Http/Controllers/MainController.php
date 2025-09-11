@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 
 class MainController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         // load user notes
         $id = session('user.id');
         $notes = User::find($id)->notes()->get()->toArray();
@@ -16,7 +19,24 @@ class MainController extends Controller
         return view('home', ['notes' => $notes]);
     }
 
-    public function newNote(){
+    public function newNote()
+    {
         echo "Creating a new Note";
+    }
+
+    public function editNote($id)
+    {
+
+        try {
+            $id = Crypt::decrypt($id);
+        } catch (DecryptException $e) {
+            return redirect()->to('home');
+        }
+        echo "Estou editando a nota com id = $id";
+    }
+
+    public function deleteNote($id) {
+
+        echo "Estou deletando a nota com id = $id";
     }
 }
