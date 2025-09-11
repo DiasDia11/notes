@@ -26,17 +26,21 @@ class MainController extends Controller
 
     public function editNote($id)
     {
+        $id = $this->decryptId($id);
+        echo "Estou editando a nota com id = $id";
+    }
 
+    public function deleteNote($id) {
+        $id = $this->decryptId($id);
+        echo "Estou deletando a nota com id = $id";
+    }
+
+    private function decryptId($id){
+        // check if $id is encrypted
         try {
             $id = Crypt::decrypt($id);
         } catch (DecryptException $e) {
             return redirect()->to('home');
         }
-        echo "Estou editando a nota com id = $id";
-    }
-
-    public function deleteNote($id) {
-
-        echo "Estou deletando a nota com id = $id";
     }
 }
