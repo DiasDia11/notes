@@ -122,13 +122,20 @@ class MainController extends Controller
     {
         // check if $id is encrypted
         $id = Operations::decryptId($id);
+
         // load note
         $note = Note::find($id);
+
         // 1. hard delete
         //$note->delete();
+
         // 2. soft delete
-        $note->deleted_at = date('Y:m:d H:i:s');
-        $note->save();
+        //$note->deleted_at = date('Y:m:d H:i:s');
+        //$note->save();
+
+        // 3. soft delete (property in model)
+        $note->delete();
+
         // redirect to home
         return redirect()->route('home');
     }
