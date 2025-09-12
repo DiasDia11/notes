@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Services\Operations;
-use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
 
 class MainController extends Controller
 {
@@ -19,10 +17,14 @@ class MainController extends Controller
         // show home view
         return view('home', ['notes' => $notes]);
     }
-
     public function newNote()
     {
-        echo "Creating a new Note";
+        // show me note
+        return view('new_note');
+    }
+
+    public function newNoteSubmit(Request $request){
+        echo 'Im creating a new note';
     }
 
     public function editNote($id)
