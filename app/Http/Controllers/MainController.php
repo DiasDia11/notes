@@ -59,7 +59,13 @@ class MainController extends Controller
     public function editNote($id)
     {
         $id = Operations::decryptId($id);
-        echo "Estou editando a nota com id = $id";
+
+        // load note
+        $note = Note::find($id);
+
+
+        //show edit note view
+        return view('edit_note', ['note' => $note]);
     }
 
     public function deleteNote($id)
